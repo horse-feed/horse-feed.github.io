@@ -63,41 +63,54 @@ h2 { font: 700 1.6rem/1.2 var(--display); margin: 0; }
   background: rgba(0,0,0,.07); padding: 1px 0; }
 .tile .rare { font: 500 .7rem/1.3 var(--body); color: #555; background: #e4e0d8; border-radius: 4px; text-align: center; }
 .tile[aria-pressed="true"] .bcard { outline: 3px solid #111; outline-offset: 2px; }
-.bcard { container-type: inline-size; aspect-ratio: 57 / 87; background: #f1e8d2; color: #2a2218; border-radius: 7px;
-  overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,.25);
-  text-align: left; }
-.bcard .nm { font: 10cqw/1.05 "Cardenio", var(--display); letter-spacing: .01em; padding: 4cqw 5cqw 2cqw; white-space: nowrap;
-  overflow: hidden; }
-.bcard .pack { position: absolute; top: 4.5cqw; left: -15cqw; width: 46cqw; transform: rotate(-45deg); text-align: center;
-  font: 700 6.4cqw/1.45 var(--body); letter-spacing: .02em; white-space: nowrap; color: #fffdf6; background: color-mix(in srgb, var(--pc) 58%, #f1e8d2); z-index: 1; }
-.bcard.packed .nm { padding-left: 21cqw; }
-.bcard .mid { display: grid; grid-template-columns: 27cqw 1fr; grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; }
-.bcard .side { display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; padding: 1cqw 0 0 2cqw; min-height: 0; }
-.bcard .side .ic { width: 10.5cqw; height: 10.5cqw; }
-.bcard .habs, .bcard .cost { display: flex; flex-wrap: wrap; justify-content: center; gap: .5cqw; }
-.bcard .cost .or { font-size: 7cqw; color: #6b5d48; line-height: 10cqw; }
-.bcard .cost .nofood { font-size: 6.5cqw; color: #6b5d48; text-align: center; }
-.bcard .pts { font: 700 15cqw/1 var(--display); display: flex; align-items: center; }
-.bcard .pts .ic { width: 8cqw; height: 8cqw; }
-.bcard .eggs { display: flex; flex-wrap: wrap; gap: 1cqw .8cqw; justify-content: center; max-width: 25cqw; }
-.bcard .eggs i { width: 7cqw; height: 9cqw; border-radius: 50%; border: .9cqw solid #8f7f62; background: rgba(107,93,72,.12); display: block; }
-.bcard .pic { margin: 1cqw 3cqw 0 1cqw; border-radius: 4cqw; position: relative; overflow: hidden;
-  background: linear-gradient(160deg, #e9e2cb, #d8cfb2); box-shadow: inset 0 0 0 .8cqw rgba(107,93,72,.25); min-height: 0; }
-.bcard .pic .img { position: absolute; top: 4%; left: 4%; width: 92%; height: calc(96% - 10cqw); background-position: center; background-size: contain; background-repeat: no-repeat; }
-.bcard .pic .ws { position: absolute; bottom: 2cqw; left: 0; right: 0; text-align: center; font: 700 7.5cqw var(--display); color: #6b5d48; }
-.bcard .pic .tags { position: absolute; top: 2cqw; left: 2cqw; display: flex; flex-direction: column; gap: 1cqw; }
-.bcard .pic .tags .ic { width: 11cqw; height: 11cqw; }
-.bcard .pw { padding: 0 4cqw 4cqw; font: 7.1cqw/1.22 "BwQuinta", var(--body); height: 39cqw; overflow: hidden; margin-top: 2cqw;
-  background: #f4efe1; }
-.bcard .pw .band { display: block; font: 7cqw/1 "Cardenio", var(--display); text-transform: uppercase; color: #fff;
-  margin: 0 -4cqw 1.5cqw; padding: 1.6cqw 4cqw 1.2cqw; letter-spacing: .02em; }
-.bcard .pw .ic { width: 7.5cqw; height: 7.5cqw; vertical-align: -1.6cqw; }
+.bcard { container-type: inline-size; aspect-ratio: 57 / 87; background: #f4efe1; color: #2a2218; border-radius: 7px;
+  overflow: hidden; display: grid; position: relative; isolation: isolate; box-shadow: 0 2px 6px rgba(0,0,0,.25); text-align: left;
+  /* laid out as the digital edition's card (the web UI's): a parchment top (habitats and name, food cost, points, nest,
+     the bird, wingspan) with rounded lower corners, over the power's band and text, with the egg slots along the bottom */
+  grid-template-rows: 43% 57%; }
+.bcard .top { position: relative; z-index: 2; background: #f1e8d2; border-radius: 0 0 9cqw 9cqw; min-height: 0;
+  box-shadow: 0 .5cqw 1.2cqw rgba(60,45,25,.35); }
+.bcard .hd { position: absolute; top: 2.5cqw; left: 3cqw; right: 3cqw; display: flex; align-items: center; gap: 2cqw; height: 10cqw; }
+.bcard .habs { display: flex; flex: none; gap: 0; }
+.bcard .habs .ic { width: 9.5cqw; height: 9.5cqw; }
+.bcard .nm { font-family: "Cardenio", var(--display); font-variant: small-caps; line-height: 1; letter-spacing: .01em; flex: 1; min-width: 0;
+  text-align: center; white-space: nowrap; overflow: hidden; }
+/* the expansion's ribbon, across the top right corner (the habitats have the top left) */
+.bcard .pack { position: absolute; top: 4.5cqw; right: -15cqw; width: 46cqw; transform: rotate(45deg); text-align: center;
+  font: 700 6.4cqw/1.45 var(--body); letter-spacing: .02em; white-space: nowrap; color: #fffdf6; background: color-mix(in srgb, var(--pc) 58%, #f1e8d2); z-index: 3; }
+.bcard.packed .hd { right: 17cqw; }
+.bcard .cost { position: absolute; top: 13cqw; left: 3cqw; display: flex; align-items: center; gap: .4cqw; }
+.bcard .cost .ic { width: 8.5cqw; height: 8.5cqw; }
+.bcard .cost .or { font: 700 6cqw/1 var(--body); color: #6b5d48; }
+.bcard .cost .nofood { width: 7cqw; height: 7cqw; border: 1cqw solid #6b5d48; border-radius: 50%; position: relative; opacity: .8; }
+.bcard .cost .nofood::after { content: ""; position: absolute; left: -1cqw; right: -1cqw; top: 50%; border-top: 1cqw solid #6b5d48; transform: rotate(-45deg); }
+.bcard .pts { position: absolute; top: 23cqw; left: 5cqw; font: 400 19cqw/1 "Cardenio", var(--display); display: flex; align-items: center; color: #4d4436; }
+.bcard .pts .ic { width: 11cqw; height: 15cqw; margin-left: .5cqw; opacity: .8; }
+.bcard .nest { position: absolute; bottom: 9cqw; left: 5cqw; display: flex; }
+.bcard .nest .ic { width: 13cqw; height: 13cqw; }
+.bcard .eggs { position: absolute; left: 4cqw; bottom: 3cqw; z-index: 3; display: flex; gap: 2cqw; }
+.bcard .eggs i { width: 5.8cqw; height: 7.6cqw; border-radius: 50%; border: .9cqw solid #8f7f62; background: rgba(255,255,255,.55); display: block; }
+.bcard .pic { position: absolute; top: 12cqw; bottom: 8cqw; left: 24cqw; right: 2cqw; }
+.bcard .pic .img { position: absolute; inset: 0; background-position: center; background-size: contain; background-repeat: no-repeat; }
+.bcard .ws { position: absolute; bottom: 1cqw; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 2cqw;
+  font: 400 8.5cqw/1 "Cardenio", var(--display); font-variant: small-caps; color: #6b5d48; }
+/* the little wings on either side of the wingspan */
+.bcard .ws::before, .bcard .ws::after { content: ""; width: 11cqw; height: 5cqw; opacity: .55;
+  background: repeating-linear-gradient(to bottom, #6b5d48 0 1cqw, transparent 1cqw 2cqw); transform: skewX(40deg); clip-path: polygon(0 0, 100% 0, 100% 100%, 45% 100%); }
+.bcard .ws::after { transform: skewX(-40deg); clip-path: polygon(0 0, 100% 0, 55% 100%, 0 100%); }
+.bcard .pw { padding: 0 3.5cqw 12cqw; font: 7.6cqw/1.17 "BwQuinta", var(--body); grid-row: 2; margin-top: -9cqw; z-index: 1; min-height: 0; }
+.bcard .pw .band { display: flex; align-items: center; gap: 1.5cqw; font: 8cqw/1 "Cardenio", var(--display); text-transform: uppercase; color: #fff;
+  margin: 0 -3.5cqw 1.5cqw; padding: 10.6cqw 3.5cqw 1.1cqw; letter-spacing: .02em; }
+.bcard .pw .band .ic { width: 9.5cqw; height: 9.5cqw; vertical-align: 0; flex: none; }
+.bcard .pw .band { white-space: nowrap; }
+.bcard .pw .band:has(.ic) { font-size: 7cqw; gap: 1cqw; }  /* "ONCE BETWEEN TURNS:" after a mark stays on one line */
+.bcard .pw .ic { width: 9.5cqw; height: 9.5cqw; vertical-align: -2cqw; }
 .bcard.brown .pw .band { background: #6f4f2f; }
 .bcard.white .pw .band { background: #e9e3d4; color: #3a3226; }
 .bcard.pink .pw .band { background: #c23f72; }
 .bcard.teal .pw .band { background: #3aa59b; }
 .bcard.yellow .pw .band { background: #e3b928; }
-.bcard.none .pw { color: #6b5d48; font-style: italic; padding-top: 3cqw; }
+.bcard.none .pw { color: #6b5d48; font-style: italic; padding-top: 12cqw; }
 .bcard .ic { display: inline-block; object-fit: contain; }
 /* Bonus cards drawn like the digital edition's (the web UI's): a watercolour header with the name, the
    condition and the scoring, then the note and the share of bird cards that qualify. The textures
@@ -986,20 +999,33 @@ const PACK = { european: ["EE", "European expansion", "#7d5fae"], oceania: ["OE"
   promoUK: ["FP UK", "Fan pack: United Kingdom", "#3f6d9e"], promoEurope: ["FP EU", "Fan pack: Europe", "#2f8a8a"],
   promoAsia: ["FP AS", "Fan pack: Asia", "#9a4f7c"], promoNZ: ["FP NZ", "Fan pack: New Zealand", "#4d7f3a"],
   promoUS: ["FP US", "Fan pack: United States", "#8a6a2f"], promoCA: ["FP CA", "Fan pack: Canada", "#a0473a"] };
-// One bird card, laid out like the printed card.
+// One bird card, laid out like the digital edition's (as the web UI draws it).
 function cardHtml(b) {
-  const cost = b.cost.length ? b.cost.map(ic).join(b.cost_is_or ? '<span class="or">/</span>' : "") : '<span class="nofood">no food</span>';
+  const cost = b.cost.length ? b.cost.map(ic).join(`<span class="or">${b.cost_is_or ? "/" : "+"}</span>`) : '<span class="nofood" title="No food cost"></span>';
   const eggs = "<i></i>".repeat(b.egg_limit);
+  // the predator or flocking mark sits in the power's band, before its title
   const tags = (b.predator ? ic("predator") : "") + (b.flocking ? ic("flocking") : "");
-  const power = b.power ? `<span class="band">${BAND[b.color] || ""}:</span>${rich(b.power)}` : "No power";
+  const power = b.power ? `<span class="band">${tags}${BAND[b.color] || ""}:</span>${rich(b.power)}` : "No power";
   const pk = PACK[b.pack];
   const ribbon = pk ? `<div class="pack" style="--pc:${pk[2]}" title="${pk[1]}">${pk[0]}</div>` : "";
-  return `${ribbon}<div class="nm">${esc(b.name)}</div>
-    <div class="mid"><div class="side"><div class="habs">${b.habitats.map(ic).join("")}</div><div class="cost">${cost}</div>
-      <div class="pts">${b.vp}${ic("feather")}</div>${b.nest === "none" ? "" : ic(b.nest === "wild" ? "star" : b.nest)}<div class="eggs">${eggs}</div></div>
-      <div class="pic"><div class="img a${b.id}"></div><div class="tags">${tags}</div>
-        <div class="ws">${b.wingspan ? b.wingspan + "cm" : "flightless"}</div></div></div>
-    <div class="pw">${power}</div>`;
+  // the name shares its row with the habitats (and a ribbon) and shrinks to stay on one line
+  const nm = Math.min(9.5, ((pk ? 76 : 90) - 9.5 * b.habitats.length) / (b.name.length * 0.44));
+  return `<div class="top"><div class="pic"><div class="img a${b.id}"></div></div>
+      <div class="hd"><div class="habs">${b.habitats.map(ic).join("")}</div><div class="nm" style="font-size:${nm.toFixed(2)}cqw">${esc(b.name)}</div></div>
+      <div class="cost">${cost}</div><div class="pts">${b.vp}${ic("feather")}</div>
+      <div class="nest">${b.nest === "none" ? "" : ic(b.nest === "wild" ? "star" : b.nest)}</div>
+      <div class="ws">${b.wingspan ? b.wingspan + "cm" : "flightless"}</div>${ribbon}</div>
+    <div class="pw">${power}</div><div class="eggs">${eggs}</div>`;
+}
+// A bird card's power text keeps one size, except the few long enough to reach the egg slots along the bottom:
+// those shrink a little until they clear them.
+function fitBird(el) {
+  const pw = el.querySelector(".pw"), eggs = el.querySelector(".eggs");
+  if (el.dataset.fit || !pw || !eggs || !pw.clientHeight) return;
+  el.dataset.fit = "1";
+  const rg = document.createRange(); rg.selectNodeContents(pw);
+  const base = parseFloat(getComputedStyle(pw).fontSize);
+  for (let k = 0.96; k >= 0.6 && rg.getBoundingClientRect().bottom > eggs.getBoundingClientRect().top - 1; k -= 0.04) pw.style.fontSize = `${(base * k).toFixed(2)}px`;
 }
 // Long names and powers shrink until they fit (needs layout, so runs on the visible tab).
 function fit(el, sel, least = 0.55) {
@@ -1008,13 +1034,13 @@ function fit(el, sel, least = 0.55) {
   const base = parseFloat(getComputedStyle(el).fontSize);
   const over = sel === "nm" ? () => el.scrollWidth > el.clientWidth + 1 : () => el.scrollHeight > el.clientHeight + 1;
   for (let k = 1; k >= least && over(); k -= 0.05) el.style.fontSize = `${base * k}px`;
-  if (sel === "side" && el.scrollHeight > el.clientHeight + 1) el.style.zoom = Math.max(0.7, el.clientHeight / el.scrollHeight).toFixed(3);
 }
 function fitAll(root) {
   requestAnimationFrame(() => {
     root.querySelectorAll(".bcard .nm").forEach(el => fit(el, "nm"));
     root.querySelectorAll(".bonusc .nm").forEach(el => fit(el, "nm", 0.4));  // the header is short for long names
-    root.querySelectorAll(".bcard .pw, .bonusc .desc").forEach(el => fit(el, "pw"));
+    root.querySelectorAll(".bcard").forEach(fitBird);
+    root.querySelectorAll(".bonusc .desc").forEach(el => fit(el, "pw"));
   });
 }
 document.querySelectorAll(".dataset").forEach((sec, i) => sec.querySelectorAll(".bcard[data-card]").forEach(el => {
